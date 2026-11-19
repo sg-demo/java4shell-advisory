@@ -6,6 +6,7 @@ Internal security advisory, kept by the security team. Use it to find and classi
 
 - Provide links to the source code.
 - Provide the top 5 Sourcegraph Code Search queries to verify the results.
+- Search through commit history to ensure no malicious activity was performed. In other words, were there any authors that reverted to a vulnerable version after the CVE drop date
 
 ## Summary
 
