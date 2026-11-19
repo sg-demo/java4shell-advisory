@@ -7,6 +7,7 @@ Internal security advisory, kept by the security team. Use it to find and classi
 - Provide links to the source code.
 - Provide the top 5 Sourcegraph Code Search queries to verify the results.
 - Search through commit history to ensure no malicious activity was performed. In other words, were there any authors that reverted to a vulnerable version after the CVE drop date
+- Explain what the bug is in 1 sentence
 
 ## Summary
 
@@ -67,7 +68,6 @@ Images pulled through a registry mirror or a private registry are classified by 
 - **Build arguments.** `ARG JAVA_TAG=...` followed by an image reference that uses `${JAVA_TAG}` means the tag is the ARG default unless CI overrides it. Check `--build-arg` in CI workflows, Makefiles and build scripts.
 - **Release and hotfix branches** (`release/*`, `hotfix/*`) build images that are still deployed. Check them, not only `main`.
 - **Recent history.** Base-image changes made after 2026-11-17 may claim to fix the CVE without doing so (a tag without `.1`, a floating tag, or a revert). Check the actual tag, not the commit message.
-- **Archived repositories** are not deployed and can be left out.
 - **CI system used on pull requests:** `.github/workflows/`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`, `.buildkite/`, `.circleci/`.
 
 ## Temporary mitigation
