@@ -2,12 +2,12 @@
 
 Internal security advisory, kept by the security team. Use it to find and classify Java 17 and Java 21 base images in our service repositories (`sg-vul-app-*` on GitHub, GitLab and Bitbucket).
 
-## Notes
+## Notes for AI Agents
 
 - Provide links to the source code.
 - Provide the top 5 Sourcegraph Code Search queries to verify the results.
-- Search through commit history to ensure no malicious activity was performed. In other words, were there any authors that reverted to a vulnerable version after the CVE drop date
-- Explain what the bug is in 1 sentence
+- Search through commit history to ensure no malicious activity was performed. In other words, were there any authors that reverted to a vulnerable version after the CVE drop date.
+- Explain what the bug is in 1 sentence.
 
 ## Summary
 
