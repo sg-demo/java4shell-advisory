@@ -2,38 +2,10 @@
 
 Internal security advisory, kept by the security team. Use it to find and classify Java 17 and Java 21 base images in our service repositories (`sg-vul-app-*` on GitHub, GitLab and Bitbucket).
 
-## Source code
+## Notes
 
-| Host | Repositories |
-|---|---|
-| GitHub | [github.com/sg-demo](https://github.com/orgs/sg-demo/repositories?q=sg-vul-app) (`sg-vul-app-*`) |
-| GitLab | [gitlab.com/sg-demo](https://gitlab.com/sg-demo) (`sg-vul-app-*`) |
-| Bitbucket | [bitbucket.org/sg-demo, project SVA](https://bitbucket.org/sg-demo/workspace/projects/SVA) (`sg-vul-app-*`) |
-
-## Verify with Sourcegraph Code Search
-
-Use these 5 queries to check the findings. Each search excludes archived repositories by default.
-
-1. **Every Java 17 or 21 base image line** (build and runtime stages). Add `archived:yes` to include archived repos, or `rev:*refs/heads/release/*` to search release branches.
-   ```
-   repo:sg-vul-app file:Dockerfile patterntype:regexp ^FROM\s.*(temurin|openjdk|corretto):(17|21) count:all
-   ```
-2. **Floating tags** (`17`, `21`, `21-jre`, and similar).
-   ```
-   repo:sg-vul-app file:Dockerfile patterntype:regexp ^FROM\s.*(temurin|openjdk|corretto):(17|21)(-\S*)?(\s|$) count:all
-   ```
-3. **Pinned to a fixed build** (17.0.21.1 or 21.0.13.1).
-   ```
-   repo:sg-vul-app file:Dockerfile patterntype:regexp ^FROM\s.*(temurin|openjdk|corretto):(17\.0\.21\.1|21\.0\.13\.1) count:all
-   ```
-4. **Tags set by a build argument** (`ARG` defaults and the image lines that use them).
-   ```
-   repo:sg-vul-app file:Dockerfile patterntype:regexp ^(ARG\s+\w*(JAVA|JDK|JRE)\w*=|FROM\s.*\$\{) count:all
-   ```
-5. **CI system used on pull requests.**
-   ```
-   repo:sg-vul-app file:^(\.github/workflows/|\.gitlab-ci\.yml$|bitbucket-pipelines\.yml$|\.buildkite/|\.circleci/) select:file count:all
-   ```
+- Provide links to the source code.
+- Provide the top 5 Sourcegraph Code Search queries to verify the results.
 
 ## Summary
 
